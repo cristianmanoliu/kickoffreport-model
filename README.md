@@ -3,7 +3,7 @@
 This repository shows how the football predictions on [kickoffreport.com](https://kickoffreport.com/) are made, and how good they are.
 
 - **Live record:** https://kickoffreport.com/prediction-results/
-- **How the model works:** https://kickoffreport.com/how-our-prediction-model-works/
+- **How the model works:** https://kickoffreport.com/how-our-predictions-work/
 - **Season forecasts:** for example https://kickoffreport.com/premier-league-2026-27-predicted-table/
 
 I built the site and the model. The model is close to the bookmakers. It does not beat them. This repository says so with numbers.
