@@ -10,32 +10,47 @@ I built the site and the model. The model is close to the bookmakers. It does no
 
 ## The record
 
-Every prediction is public before kickoff. Every result is listed next to it. The misses stay in.
+Every prediction was public before kickoff. Every result is listed next to it. The misses stay in.
 
-Snapshot of 18 September 2026 (the live page has the current numbers):
+Snapshot of 17 December 2026: [`data/predictions-2026-12-17.csv`](data/predictions-2026-12-17.csv). Every number in this section comes from that file.
+
+The git commit proves what the file said from the commit date onward. It does not prove when the older predictions were made: all these matches were already played. The site stopped publishing new AI match previews in December 2026. The site itself stays online.
 
 | Measure | Value |
 |---|---|
-| Public predictions with a final result | 387 (13 June to 16 September 2026) |
-| Correct result (home win, draw or away win) | 53.7% |
-| Always picking the home team, same matches | 43.2% |
-| Ranked probability score (RPS), lower is better | 0.2022 |
-| RPS of a forecast that gives each outcome one third | 0.2377 |
-
-You can download the full record as a CSV file from the live page. Use the button "Download every prediction as CSV".
+| Public predictions with a final result | 1,250 (13 June to 14 December 2026, 10 competitions) |
+| Correct result (home win, draw or away win) | 52.5% |
+| Always picking the home team, same matches | 44.2% |
+| Ranked probability score (RPS), lower is better | 0.2076 |
+| RPS of a forecast that gives each outcome one third | 0.2383 |
 
 Calibration matters more than accuracy. When the model gave its favourite this chance, the favourite won this often:
 
-| Stated | Happened | Matches |
-|---|---|---|
-| 37.7% | 39.7% | 63 |
-| 44.9% | 43.2% | 125 |
-| 54.6% | 60.0% | 95 |
-| 64.4% | 68.8% | 48 |
-| 74.6% | 77.4% | 31 |
-| 83.7% | 65.2% | 23 |
+| Favourite's chance | Stated (average) | Happened | Matches |
+|---|---|---|---|
+| under 40% | 37.8% | 37.4% | 195 |
+| 40% to 50% | 44.7% | 46.7% | 441 |
+| 50% to 60% | 54.5% | 55.7% | 305 |
+| 60% to 70% | 64.3% | 61.9% | 168 |
+| 70% to 80% | 74.3% | 74.7% | 87 |
+| 80% and over | 84.5% | 70.4% | 54 |
 
-The last row is too confident. Part of the reason is a data problem. See "Known problems".
+The last row is too confident. A known data problem explains some early errors (see "Known problems"). I have not shown that it explains the whole gap.
+
+By competition:
+
+| Competition | Matches | Correct | RPS |
+|---|---|---|---|
+| FIFA World Cup | 92 | 65.2% | 0.1709 |
+| Primeira Liga | 102 | 57.8% | 0.1866 |
+| La Liga | 139 | 48.9% | 0.1908 |
+| Serie A | 138 | 62.3% | 0.1936 |
+| UEFA Champions League | 86 | 58.1% | 0.2067 |
+| Bundesliga | 100 | 56.0% | 0.2077 |
+| Eredivisie | 122 | 47.5% | 0.2158 |
+| Premier League | 134 | 45.5% | 0.2170 |
+| Ligue 1 | 112 | 55.4% | 0.2298 |
+| Championship | 225 | 42.7% | 0.2301 |
 
 ## The model
 
@@ -60,7 +75,7 @@ Five seasons of the five big European leagues. Season 2025/26 was held out: 1,75
 
 The full report is in [`docs/backtest-report-2026-06.md`](docs/backtest-report-2026-06.md).
 
-The live RPS (0.2022) is close to the backtest RPS (0.2029). The backtest was not a lucky fit.
+The live RPS (0.2076) is worse than the backtest RPS (0.2029). The two cover different competitions and matches, so they are not a like for like comparison.
 
 ## Three things I measured and did not expect
 
@@ -95,13 +110,13 @@ With fixed ratings, clubs with a stated top four chance of 98% or more made it 9
 
 - Predictions for AS Monaco between late August and 17 September 2026 used a wrong rating. The club received the rating of the country Monaco, about 800 points too low. One prediction gave Monaco a 1% chance at home. Monaco won.
 - Two promoted clubs, Lincoln City and Académico de Viseu, had no rating until 18 September 2026. Their matches used a crude fallback.
-- The weakest competitions so far are the Championship, Ligue 1 and the Premier League. The samples are small.
+- The weakest competitions by RPS are the Championship, Ligue 1 and the Premier League. The samples are small.
 
 All of these predictions stay in the record.
 
 ## The data file
 
-The CSV file from the live page has one row per prediction:
+The CSV file has one row per prediction. The [results page](https://kickoffreport.com/prediction-results/) offers the same data for download.
 
 | Column | Meaning |
 |---|---|
@@ -124,4 +139,6 @@ This is not betting advice. The numbers are estimates from a statistical model.
 
 ## License
 
-You may reuse the text of this repository, and the data on the results page, with a link to https://kickoffreport.com/prediction-results/ as the source. See [`LICENSE.md`](LICENSE.md).
+You may reuse the text of this repository, the data file and the data on the results page under CC BY 4.0, with a link to https://kickoffreport.com/prediction-results/ as the source. See [`LICENSE.md`](LICENSE.md).
+
+Match scores come from football-data.org and keep their own terms: "Football data provided by the Football-Data.org API".
