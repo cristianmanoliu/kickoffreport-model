@@ -115,6 +115,7 @@ With fixed ratings, clubs with a stated top four chance of 98% or more made it 9
 - Two promoted clubs, Lincoln City and Académico de Viseu, had no rating until 18 September 2026. Their matches used a crude fallback. Eight rows, tagged `fallback_no_rating`.
 - 86 rows from June and July 2026 have no predicted scoreline because the previews predate that field. The columns are blank and tagged `no_predicted_score`.
 - The weakest competitions by RPS are the Championship, Ligue 1 and the Premier League. The samples are small.
+- No market odds snapshot is stored with a prediction. The CSV has `published_utc` and `kickoff_utc`, but no odds or odds-timestamp column. Closing odds were used only in the held-out backtest, so the live record cannot yet compare the model with opening or closing prices over time.
 
 All of these predictions stay in the record. No rows were removed.
 
