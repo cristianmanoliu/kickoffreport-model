@@ -3,6 +3,7 @@
 This repository shows how the football predictions on [kickoffreport.com](https://kickoffreport.com/) are made, and how good they are.
 
 - **Live record:** https://kickoffreport.com/prediction-results/
+- **Data file (CSV):** https://kickoffreport.com/wp-content/uploads/2026/12/kickoffreport-predictions-2026-12-18.csv
 - **How the model works:** https://kickoffreport.com/how-our-predictions-work/
 - **Season forecasts:** for example https://kickoffreport.com/premier-league-2026-27-predicted-table/
 
@@ -12,27 +13,27 @@ I built the site and the model. The model is close to the bookmakers. It does no
 
 Every prediction was public before kickoff. Every result is listed next to it. The misses stay in.
 
-Snapshot of 17 December 2026: [`data/predictions-2026-12-17.csv`](data/predictions-2026-12-17.csv). Every number in this section comes from that file.
+Snapshot of 18 December 2026: [`data/predictions-2026-12-18.csv`](data/predictions-2026-12-18.csv). Every number in this section comes from that file. The earlier 17 December snapshot stays in `data/` too.
 
-The git commit proves what the file said from the commit date onward. It does not prove when the older predictions were made: all these matches were already played. The site stopped publishing new AI match previews in December 2026. The site itself stays online.
+The git commit proves what the file said from the commit date onward. It does not prove when the older predictions were made: all these matches were already played. The site still publishes new AI match previews (model v3). The site itself stays online.
 
 | Measure | Value |
 |---|---|
-| Public predictions with a final result | 1,250 (13 June to 14 December 2026, 10 competitions) |
-| Correct result (home win, draw or away win) | 52.5% |
-| Always picking the home team, same matches | 44.2% |
-| Ranked probability score (RPS), lower is better | 0.2076 |
-| RPS of a forecast that gives each outcome one third | 0.2383 |
+| Public predictions with a final result | 1,253 (13 June to 18 December 2026, 10 competitions) |
+| Correct result (home win, draw or away win) | 52.6% |
+| Always picking the home team, same matches | 44.3% |
+| Ranked probability score (RPS), lower is better | 0.2074 |
+| RPS of a forecast that gives each outcome one third | 0.2384 |
 
 Calibration matters more than accuracy. When the model gave its favourite this chance, the favourite won this often:
 
 | Favourite's chance | Stated (average) | Happened | Matches |
 |---|---|---|---|
 | under 40% | 37.8% | 37.4% | 195 |
-| 40% to 50% | 44.7% | 46.7% | 441 |
-| 50% to 60% | 54.5% | 55.7% | 305 |
+| 40% to 50% | 44.7% | 46.8% | 442 |
+| 50% to 60% | 54.5% | 55.9% | 306 |
 | 60% to 70% | 64.3% | 61.9% | 168 |
-| 70% to 80% | 74.3% | 74.7% | 87 |
+| 70% to 80% | 74.3% | 75.0% | 88 |
 | 80% and over | 84.5% | 70.4% | 54 |
 
 The last row is too confident. A known data problem explains some early errors (see "Known problems"). I have not shown that it explains the whole gap.
@@ -45,12 +46,12 @@ By competition:
 | Primeira Liga | 102 | 57.8% | 0.1866 |
 | La Liga | 139 | 48.9% | 0.1908 |
 | Serie A | 138 | 62.3% | 0.1936 |
-| UEFA Champions League | 86 | 58.1% | 0.2067 |
-| Bundesliga | 100 | 56.0% | 0.2077 |
-| Eredivisie | 122 | 47.5% | 0.2158 |
-| Premier League | 134 | 45.5% | 0.2170 |
+| Bundesliga | 101 | 56.4% | 0.2059 |
+| UEFA Champions League | 86 | 58.1% | 0.2068 |
+| Eredivisie | 123 | 48.0% | 0.2152 |
+| Premier League | 134 | 45.5% | 0.2171 |
 | Ligue 1 | 112 | 55.4% | 0.2298 |
-| Championship | 225 | 42.7% | 0.2301 |
+| Championship | 226 | 42.9% | 0.2299 |
 
 ## The model
 
@@ -75,7 +76,7 @@ Five seasons of the five big European leagues. Season 2025/26 was held out: 1,75
 
 The full report is in [`docs/backtest-report-2026-06.md`](docs/backtest-report-2026-06.md).
 
-The live RPS (0.2076) is worse than the backtest RPS (0.2029). The two cover different competitions and matches, so they are not a like for like comparison.
+The live RPS (0.2074) is worse than the backtest RPS (0.2029). The two cover different competitions and matches, so they are not a like for like comparison.
 
 ## Three things I measured and did not expect
 
@@ -108,11 +109,12 @@ With fixed ratings, clubs with a stated top four chance of 98% or more made it 9
 
 ## Known problems
 
-- Predictions for AS Monaco between late August and 17 September 2026 used a wrong rating. The club received the rating of the country Monaco, about 800 points too low. One prediction gave Monaco a 1% chance at home. Monaco won.
-- Two promoted clubs, Lincoln City and Académico de Viseu, had no rating until 18 September 2026. Their matches used a crude fallback.
+- Predictions for AS Monaco between late August and 17 September 2026 used a wrong rating. The club received the rating of the country Monaco, about 800 points too low. One prediction gave Monaco a 1% chance at home. Monaco won. Three rows, tagged `monaco_rating_bug`.
+- Two promoted clubs, Lincoln City and Académico de Viseu, had no rating until 18 September 2026. Their matches used a crude fallback. Eight rows, tagged `fallback_no_rating`.
+- 86 rows from June and July 2026 have no predicted scoreline because the previews predate that field. The columns are blank and tagged `no_predicted_score`.
 - The weakest competitions by RPS are the Championship, Ligue 1 and the Premier League. The samples are small.
 
-All of these predictions stay in the record.
+All of these predictions stay in the record. No rows were removed.
 
 ## The data file
 
@@ -131,7 +133,23 @@ The CSV file has one row per prediction. The [results page](https://kickoffrepor
 | `correct` | `1` if `pick` equals `result_90` |
 | `preview_url` | The page where the prediction was published |
 
+The 18 December snapshot adds nine fields: `prediction_id` (stable row id), `kickoff_utc`, `published_utc`, `season`, `competition_code`, `model_version`, `rps` (row RPS, 4 decimals), `notes` (known-issue tag) and `source_match_id` (football-data.org match id where available). The full data dictionary is on the [results page](https://kickoffreport.com/prediction-results/#data).
+
 Only predictions that were generated before kickoff, and whose page was public, are in the file.
+
+## Evaluate the numbers
+
+[`evaluate.py`](evaluate.py) recomputes the record from the CSV using only the Python standard library:
+
+```bash
+python3 evaluate.py data/predictions-2026-12-18.csv
+```
+
+It prints the hit rate, RPS, the always-home and one-in-three baselines, the exact-score rate and the calibration table.
+
+## Cite this dataset
+
+Manoliu, Cristian (2026). *Kickoff Report football prediction record*. https://kickoffreport.com/prediction-results/ (dataset, CC BY 4.0). A Zenodo DOI will be added with the first archived release.
 
 ## What this is not
 
