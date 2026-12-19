@@ -1,5 +1,7 @@
 # Kickoff Report prediction model: method, backtest and full record
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25423846.svg)](https://doi.org/10.5281/zenodo.25423846)
+
 This repository shows how the football predictions on [kickoffreport.com](https://kickoffreport.com/) are made, and how good they are.
 
 - **Live record:** https://kickoffreport.com/prediction-results/
@@ -149,7 +151,9 @@ It prints the hit rate, RPS, the always-home and one-in-three baselines, the exa
 
 ## Cite this dataset
 
-Manoliu, Cristian (2026). *Kickoff Report football prediction record*. https://kickoffreport.com/prediction-results/ (dataset, CC BY 4.0). A Zenodo DOI will be added with the first archived release.
+Manoliu, C. (2026). *Kickoff Report football prediction record, snapshot 2026-12-18* (Versions 2026-12-18) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25423846
+
+All versions share the concept DOI https://doi.org/10.5281/zenodo.25423845. The live record is https://kickoffreport.com/prediction-results/ (dataset, CC BY 4.0).
 
 ## What this is not
 
