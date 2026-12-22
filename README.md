@@ -2,12 +2,11 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25423846.svg)](https://doi.org/10.5281/zenodo.25423846)
 
-This repository shows how the football predictions on [kickoffreport.com](https://kickoffreport.com/) are made, and how good they are.
+This repository is the archive of Kickoff Report, a football prediction side project. The site is now closed; its farewell page is [kickoffreport.com](https://kickoffreport.com/). The repository shows how the predictions were made, and how good they were.
 
-- **Live record:** https://kickoffreport.com/prediction-results/
-- **Data file (CSV):** https://kickoffreport.com/wp-content/uploads/2026/12/kickoffreport-predictions-2026-12-18.csv
-- **How the model works:** https://kickoffreport.com/how-our-predictions-work/
-- **Season forecasts:** for example https://kickoffreport.com/premier-league-2026-27-predicted-table/
+- **Full prediction record:** `data/` and `snapshots/` in this repository
+- **Data file (CSV):** [`data/predictions-2026-12-18.csv`](data/predictions-2026-12-18.csv)
+- **How the model works:** see ["The model"](#the-model) below
 
 I built the site and the model. The model is close to the bookmakers. It does not beat them. This repository says so with numbers.
 
@@ -17,7 +16,7 @@ Every prediction was public before kickoff. Every result is listed next to it. T
 
 Snapshot of 18 December 2026: [`data/predictions-2026-12-18.csv`](data/predictions-2026-12-18.csv). Every number in this section comes from that file. The earlier 17 December snapshot stays in `data/` too.
 
-The git commit proves what the file said from the commit date onward. It does not prove when the older predictions were made: all these matches were already played. The site still publishes new AI match previews (model v3). The site itself stays online.
+The git commit proves what the file said from the commit date onward. It does not prove when the older predictions were made: all these matches were already played. The site is now closed and no longer publishes new match previews.
 
 | Measure | Value |
 |---|---|
