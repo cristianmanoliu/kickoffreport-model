@@ -39,7 +39,7 @@ Nameservers: `byte.dns-parking.com`, `pixel.dns-parking.com`.
 | `@` | AAAA | delete the old Hostinger record, or use `2a01:4f9:c015:b024::1` (VM IPv6) |
 | `www` | CNAME | `kickoffreport.com` (keep) |
 
-Keep MX, TXT and all other records unchanged. Caddy obtains and renews certificates automatically for `kickoffreport.com` and `www.kickoffreport.com` once DNS points to the VM.
+Keep MX, TXT and all other records unchanged. Caddy obtains and renews certificates automatically for `kickoffreport.com` and `www.kickoffreport.com` once DNS points to the VM. If the certificate is not ready within 2 minutes of the DNS change, run `sudo systemctl reload caddy` to retry immediately.
 
 ## Verify
 
